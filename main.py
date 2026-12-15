@@ -1,21 +1,22 @@
-"""Write the fridge 3 a.m. text to entry.txt.
+"""The text message a fridge sends its owner at 3 a.m.
 
-The text is fixed: no input, no randomness, no network.
-Running this twice produces byte-identical output.
-The output directory comes from MAKEFUN_OUTPUT_DIR when set,
-and defaults to /output, where the grader reads entry.txt.
+One fixed line, dry and observant: no input, no randomness, no
+network. Every run writes the same entry.txt into
+MAKEFUN_OUTPUT_DIR, defaulting to /output for the grader.
 """
 
 import os
 
-LINE = "It's 3 a.m. The leftover rice is on day three and telling the others things."
+# Dry, needy, observant about the kitchen after midnight.
+TEXT = "It's 3 a.m. The leftover rice is on day three and telling the others things."
 
 
 def main():
-    out = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
-    os.makedirs(out, exist_ok=True)
-    with open(os.path.join(out, "entry.txt"), "w", encoding="utf-8") as fh:
-        fh.write(LINE)
+    out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
+    os.makedirs(out_dir, exist_ok=True)
+    path = os.path.join(out_dir, "entry.txt")
+    with open(path, "w", encoding="utf-8") as handle:
+        handle.write(TEXT)
 
 
 if __name__ == "__main__":
